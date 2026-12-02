@@ -283,10 +283,10 @@ test("source and runner contracts carry the tool call, share permissions and pic
   assert.equal(computerRunnerAccessResponseSchema.safeParse({ ...access, organizationAllows: null }).success, false)
 })
 
-test("only Daytona and Freestyle are executable VM providers; inventory accepts new off reasons and old grants", () => {
-  assert.deepEqual(COMPUTER_EXECUTABLE_VM_PROVIDERS, ["daytona", "freestyle"])
-  for (const provider of ["daytona", "freestyle", "workbot", "openwork_desktop", "other", null]) {
-    assert.equal(isExecutableVmProvider(provider), provider === "daytona" || provider === "freestyle")
+test("only Daytona, Freestyle and instabox are executable VM providers; inventory accepts new off reasons and old grants", () => {
+  assert.deepEqual(COMPUTER_EXECUTABLE_VM_PROVIDERS, ["daytona", "freestyle", "instabox"])
+  for (const provider of ["daytona", "freestyle", "instabox", "workbot", "openwork_desktop", "other", null]) {
+    assert.equal(isExecutableVmProvider(provider), provider === "daytona" || provider === "freestyle" || provider === "instabox")
   }
   for (const reason of ["sandbox_unavailable", "nothing_shared"]) {
     assert.deepEqual(computerRunCodeSchema.parse({ value: "no", reason }), { value: "no", reason })

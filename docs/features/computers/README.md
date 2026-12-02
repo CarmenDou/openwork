@@ -8,7 +8,7 @@ A computer is a place work can run: a personal Mac, PC or Linux desktop, a regis
 
 | From | To a personal computer | To a registered cloud computer |
 |---|---|---|
-| A desktop chat on another of my computers | Yes, in its sandbox, in the folders I shared with that computer | Yes, the whole computer once I allowed it (Daytona, Freestyle) |
+| A desktop chat on another of my computers | Yes, in its sandbox, in the folders I shared with that computer | Yes, the whole computer once I allowed it (Daytona, Freestyle, instabox) |
 | Workbot | Yes, in its sandbox, when I allowed Workbot on that computer | No |
 | A cloud computer | Only Workbot's. A registered cloud computer runs no agent of its own, so it never sends work | No |
 
@@ -68,7 +68,7 @@ Status only says whether OpenWork is installed and reachable. Desktops are **Onl
 
 ### The three capability columns
 
-- **Run code here:** can an agent on another computer run commands and edit files here. A personal computer reads **In sandbox, N folders** only when its owner turned sharing on and at least one allowed computer or Workbot has a folder. Otherwise it reads **No**, with the reason: the organization turned it off, the owner has not turned it on, nothing is shared yet, access was revoked, or the computer can't run the sandbox. A registered Daytona or Freestyle computer reads **Yes, whole computer** once its owner allows it. **Not available yet** remains for Workbot's computer, OpenWork instances and registered computers OpenWork has no way to reach (`mac_host`, `other`).
+- **Run code here:** can an agent on another computer run commands and edit files here. A personal computer reads **In sandbox, N folders** only when its owner turned sharing on and at least one allowed computer or Workbot has a folder. Otherwise it reads **No**, with the reason: the organization turned it off, the owner has not turned it on, nothing is shared yet, access was revoked, or the computer can't run the sandbox. A registered Daytona, Freestyle or instabox computer reads **Yes, whole computer** once its owner allows it. **Not available yet** remains for Workbot's computer, OpenWork instances and registered computers OpenWork has no way to reach (`mac_host`, `other`).
 - **Send it tasks:** can the owner's other devices send it a message. **On** or **Off**.
 - **Read its sessions:** **None**, **Only ones it started** or **All sessions**.
 
@@ -168,7 +168,7 @@ OpenCode 2.2.6 has a per-session file and process seam only in its embedded host
 
 ## Reaching a cloud computer
 
-Den decides on each routed call. Before contacting the member's own registered cloud computer, the local OpenWork server requires an explicit whole-computer authorization. Agents can run commands and reach files outside the working folder, within what the provider allows. The server uses the provider key from its own environment (`DAYTONA_API_KEY`, `FREESTYLE_API_KEY`) and starts the computer if stopped. Den stores no provider credentials.
+Den decides on each routed call. Before contacting the member's own registered cloud computer, the local OpenWork server requires an explicit whole-computer authorization. Agents can run commands and reach files outside the working folder, within what the provider allows. The server uses the provider key from its own environment (`DAYTONA_API_KEY`, `FREESTYLE_API_KEY`, `INSTABOX_API_KEY`) and starts the computer if stopped. A paused instabox box resumes with its memory. Den stores no provider credentials.
 
 ### Adding a provider
 
@@ -206,7 +206,7 @@ Enable the flag for a test organization in `/admin`. Open **My Computers** and *
 
 Laptop to laptop: sign in to OpenWork on two computers as the same person. On the one that takes work, open **Settings > Devices**, turn on **Let my other computers run code here (in the sandbox)**, share a folder and allow the other computer. On the other, ask "List the files in my website folder on Studio Mac" using your computer's name. The chat asks for approval as it would locally.
 
-Cloud: set `DAYTONA_API_KEY` or `FREESTYLE_API_KEY` for the local server and register your computer. In its edit dialog or its row detail in Den, turn on access to the whole computer and set the working folder. Ask "List `/workspace` on my Build box".
+Cloud: set `DAYTONA_API_KEY`, `FREESTYLE_API_KEY` or `INSTABOX_API_KEY` for the local server and register your computer. An instabox computer is registered by its sandbox id (`instabox ls`). In its edit dialog or its row detail in Den, turn on access to the whole computer and set the working folder. Ask "List `/workspace` on my Build box".
 
 ![Access dialog in desktop Settings](devices-dialog.png)
 

@@ -42,6 +42,13 @@ const executors = new Map<string, ComputerExecutor>([
       return createFreestyleProvider({ apiKey, snapshot: "", firewall: { rules: [] } });
     },
   })],
+  ["instabox", sandboxExecutor({
+    name: "instabox", key: "INSTABOX_API_KEY", ref: sandboxId => ({ sandboxId }),
+    async create(apiKey, env) {
+      const { createInstaboxProvider } = await import("@openwork/sandbox-instabox");
+      return createInstaboxProvider({ apiKey, apiUrl: env.INSTABOX_API_URL?.trim() || undefined });
+    },
+  })],
   ["openwork_desktop", queueExecutor],
 ]);
 const unsupported: ComputerExecutor = { async run({ label }) { throw new Error(computerCannotTakeWork(label)); } };

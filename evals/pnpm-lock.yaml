@@ -48,6 +48,9 @@ importers:
       '@openwork/sandbox-freestyle':
         specifier: link:../packages/sandbox-freestyle
         version: link:../packages/sandbox-freestyle
+      '@openwork/sandbox-instabox':
+        specifier: link:../packages/sandbox-instabox
+        version: link:../packages/sandbox-instabox
       '@openwork/sdk':
         specifier: link:../packages/sdk
         version: link:../packages/sdk
@@ -165,9 +168,6 @@ importers:
       '@openwork/evidence-provider':
         specifier: link:../../../packages/evidence-provider
         version: link:../../../packages/evidence-provider
-      '@openwork/world-freestyle':
-        specifier: link:../../../packages/world-freestyle
-        version: link:../../../packages/world-freestyle
       '@openwork/hosts':
         specifier: workspace:*
         version: link:../hosts
@@ -177,6 +177,9 @@ importers:
       '@openwork/world':
         specifier: link:../../../packages/world
         version: link:../../../packages/world
+      '@openwork/world-freestyle':
+        specifier: link:../../../packages/world-freestyle
+        version: link:../../../packages/world-freestyle
       mysql2:
         specifier: ^3.11.3
         version: 3.23.2(@types/node@26.1.2)
@@ -225,12 +228,12 @@ importers:
       '@openwork/evidence-provider':
         specifier: link:../../../packages/evidence-provider
         version: link:../../../packages/evidence-provider
-      '@openwork/world-freestyle':
-        specifier: link:../../../packages/world-freestyle
-        version: link:../../../packages/world-freestyle
       '@openwork/timeline':
         specifier: workspace:*
         version: link:../timeline
+      '@openwork/world-freestyle':
+        specifier: link:../../../packages/world-freestyle
+        version: link:../../../packages/world-freestyle
 
   packages/testkit:
     dependencies:

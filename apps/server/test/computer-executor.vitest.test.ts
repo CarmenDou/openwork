@@ -78,6 +78,22 @@ test("selects Freestyle and acquires an existing VM by its vmId with a key from 
   expect(onRun).toHaveBeenCalledOnce();
 });
 
+test("selects instabox and acquires an existing box by its sandboxId with a key from the source environment", async () => {
+  const { provider, onRun, call } = fixture();
+  const handle = await provider.create({ idempotencyKey: "instabox-box", image: null, env: {}, labels: {}, storage: [], exposePorts: [] }, { timeoutMs: 1000 });
+  await provider.stop(handle, { timeoutMs: 1000 });
+  const get = vi.spyOn(provider, "get").mockResolvedValueOnce({ ...handle, state: "stopped" });
+  const connection = { provider: "instabox", externalId: "registered-box-id" };
+  const providerFactory = vi.fn(async () => provider);
+  await expect(runOnComputer({ ...call, connection }, { env: { DAYTONA_API_KEY: "fixture-daytona" }, providerFactory })).rejects.toThrow("Build box needs its instabox key on this machine before OpenWork can reach it. Nothing ran there.");
+  expect(providerFactory).not.toHaveBeenCalled();
+  const env = { INSTABOX_API_KEY: "fixture-instabox" };
+  await runOnComputer({ ...call, connection }, { env, providerFactory });
+  expect(get).toHaveBeenCalledExactlyOnceWith({ providerId: provider.id, ref: { sandboxId: "registered-box-id" } });
+  expect(providerFactory).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: "instabox" }), env.INSTABOX_API_KEY, env);
+  expect(onRun).toHaveBeenCalledOnce();
+});
+
 test("does not create a missing VM", async () => {
   const { operations, options, call } = fixture();
   await expect(runOnComputer(call, options)).rejects.toThrow(/^Build box no longer exists at Daytona\. Choose another computer\. Nothing ran there\.$/);

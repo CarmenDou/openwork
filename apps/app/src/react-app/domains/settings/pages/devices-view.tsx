@@ -34,7 +34,7 @@ import { remoteDevicesContextQueryKey, useComputersQuery, useRemoteDevicesQuery,
 import { LayoutStack, LayoutSection, LayoutSectionHeader, LayoutSectionTitle } from "../settings-layout";
 
 const providers = [
-  { value: "freestyle", label: "Freestyle VM" }, { value: "daytona", label: "Daytona VM" },
+  { value: "freestyle", label: "Freestyle VM" }, { value: "daytona", label: "Daytona VM" }, { value: "instabox", label: "instabox VM" },
   { value: "mac_host", label: "Mac sandbox" }, { value: "other", label: "Other virtual computer" },
 ];
 const platforms = [{ value: "linux", label: "Linux" }, { value: "darwin", label: "macOS" }, { value: "win32", label: "Windows" }];

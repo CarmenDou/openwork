@@ -14,6 +14,10 @@ const freestyleTest = spec.world((seed, context) => computersCloudComputers(seed
   timeout: 900_000, resources: { surfaces: ["desktop", "web"], services: ["den", "mock"], nativeReason: "The native desktop executes approved work on Freestyle through its own local server." },
   needs: { placement: "local", platform: "darwin", env: ["FREESTYLE_API_KEY"] },
 });
+const instaboxTest = spec.world((seed, context) => computersCloudComputers(seed, context, "instabox"), {
+  timeout: 900_000, resources: { surfaces: ["desktop", "web"], services: ["den", "mock"], nativeReason: "The native desktop executes approved work on instabox through its own local server." },
+  needs: { placement: "local", platform: "darwin", env: ["INSTABOX_API_KEY"] },
+});
 
 type World = Awaited<ReturnType<typeof computersCloudComputers>>;
 type Context = SpecBodyContext<World>;
@@ -155,7 +159,7 @@ async function liveCloud(context: Context) {
     await step(`Maya approves reading the nonce from ${name}`, async () => {
       const { call, result } = await approve(`Read the note on ${name}.`, "read", { path: cloud.nonceFile }, noAcceptedWorkYet);
       observed("Only the approved read returns the exact nonce", "Den accepted no work before approval; the nonce matched the bytes seeded on the cloud computer.", call?.status === "completed" && result.includes(cloud.nonce));
-      await travel.see({ text: cloud.nonce }, wait);
+      await travel.see({ text: new RegExp(cloud.nonce) }, wait);
       await screenshot();
     });
 
@@ -214,6 +218,7 @@ async function liveCloud(context: Context) {
 
 daytonaTest("Maya approves work on Build box from Travel MacBook and can stop it again", { timeout: 900_000 }, liveCloud);
 freestyleTest("Maya approves work on Preview box from Travel MacBook and can stop it again", { timeout: 900_000 }, liveCloud);
+instaboxTest("Maya approves work on Dev box from Travel MacBook and can stop it again", { timeout: 900_000 }, liveCloud);
 
 test("Maya sees why her desktop cannot run work on a cloud computer it cannot reach", async (context) => {
   const { world, step } = context;

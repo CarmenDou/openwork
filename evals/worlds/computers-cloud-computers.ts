@@ -14,8 +14,9 @@ import { enableOrganizationCapabilities } from "./organization-capabilities.ts";
 
 export const travelName = "Travel MacBook";
 export const cloudFolder = "/tmp/ow-proof";
-export const cloudNames = { daytona: "Build box", freestyle: "Preview box", other: "Archive box" };
-type LiveProvider = "daytona" | "freestyle";
+export const cloudNames = { daytona: "Build box", freestyle: "Preview box", instabox: "Dev box", other: "Archive box" };
+type LiveProvider = "daytona" | "freestyle" | "instabox";
+const providerTitles: Record<LiveProvider, string> = { daytona: "Daytona sandbox", freestyle: "Freestyle VM", instabox: "instabox box" };
 const opts = { timeoutMs: 60_000 };
 
 async function bounded<T>(timeoutMs: number, operation: () => Promise<T>) {
@@ -26,14 +27,14 @@ async function bounded<T>(timeoutMs: number, operation: () => Promise<T>) {
 }
 
 export function assertNoProviderKeys(...texts: string[]) {
-  for (const value of [process.env.DAYTONA_API_KEY, process.env.FREESTYLE_API_KEY]) {
+  for (const value of [process.env.DAYTONA_API_KEY, process.env.FREESTYLE_API_KEY, process.env.INSTABOX_API_KEY]) {
     const key = value?.trim();
     if (key && texts.some(text => text.includes(key))) throw new Error("A provider credential was found in proof text; it will not be recorded.");
   }
 }
 
 async function provision(kind: LiveProvider, stack: AsyncDisposableStack) {
-  const title = kind === "daytona" ? "Daytona sandbox" : "Freestyle VM";
+  const title = providerTitles[kind];
   const slug = `ow-computers-proof-${randomUUID()}`;
   const snapshot = process.env.SANDBOX_TEST_SNAPSHOT;
   let phase = "initializing the adapter";
@@ -48,10 +49,14 @@ async function provision(kind: LiveProvider, stack: AsyncDisposableStack) {
         resources: { cpu: 1, memoryGb: 1, diskGb: 4 }, pollIntervalMs: 100, helperCreateTimeoutMs: 60_000,
         platform: { os: "linux", isolation: "container" },
       });
-    }) : await import("@openwork/sandbox-freestyle").then(({ createFreestyleProvider }) => {
+    }) : kind === "freestyle" ? await import("@openwork/sandbox-freestyle").then(({ createFreestyleProvider }) => {
       const apiKey = process.env.FREESTYLE_API_KEY?.trim();
       if (!apiKey) throw new Error("FREESTYLE_API_KEY is required.");
       return createFreestyleProvider({ apiKey, snapshot: snapshot ?? "freestyle/ubuntu-sm", firewall: { rules: [] } });
+    }) : await import("@openwork/sandbox-instabox").then(({ createInstaboxProvider }) => {
+      const apiKey = process.env.INSTABOX_API_KEY?.trim();
+      if (!apiKey) throw new Error("INSTABOX_API_KEY is required.");
+      return createInstaboxProvider({ apiKey, apiUrl: process.env.INSTABOX_API_URL?.trim() || undefined, template: snapshot });
     });
     const { run, files } = withBlocks(provider, ["run", "files"]);
     let created: SandboxHandle | undefined;
@@ -87,7 +92,7 @@ async function provision(kind: LiveProvider, stack: AsyncDisposableStack) {
       labels: { "openwork.sandbox.scope": slug }, storage: [], exposePorts: [],
     }, { timeoutMs: 180_000 });
     process.stderr.write(`[cloud computers] created ${title}\n`);
-    const externalId = kind === "daytona" ? handle.ref.ref.sandboxId : handle.ref.ref.vmId;
+    const externalId = kind === "freestyle" ? handle.ref.ref.vmId : handle.ref.ref.sandboxId;
     if (!externalId) throw new Error("The provider did not return its computer id.");
     phase = "waiting for the cloud computer to run";
     const ready = await eventually(() => bounded(15_000, () => provider.inspect(handle)), { within: 120_000, label: title, until: value => !["starting", "creating"].includes(value.state) });
@@ -167,6 +172,7 @@ export async function computersCloudComputers(seed: Seed, { place }: { place: Pl
       // Empty overrides keep the missing-key test honest even in a keyed run: Electron otherwise inherits the parent env.
       DAYTONA_API_KEY: kind ? process.env.DAYTONA_API_KEY ?? "" : "",
       FREESTYLE_API_KEY: kind ? process.env.FREESTYLE_API_KEY ?? "" : "",
+      INSTABOX_API_KEY: kind ? process.env.INSTABOX_API_KEY ?? "" : "",
     };
     const travel = await seed.desktop({ den, as: "maya", workspacePath: workspace, profileDir: profile, env });
     stack.defer(() => travel.stop());

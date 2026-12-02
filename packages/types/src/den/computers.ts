@@ -7,7 +7,7 @@ export type ComputerKind = (typeof COMPUTER_KINDS)[number]
 export const COMPUTER_ROLES = ["source", "target"] as const
 export type ComputerRole = (typeof COMPUTER_ROLES)[number]
 
-export const COMPUTER_EXECUTABLE_VM_PROVIDERS = ["daytona", "freestyle"] as const
+export const COMPUTER_EXECUTABLE_VM_PROVIDERS = ["daytona", "freestyle", "instabox"] as const
 export function isExecutableVmProvider(provider: unknown): provider is (typeof COMPUTER_EXECUTABLE_VM_PROVIDERS)[number] {
   return COMPUTER_EXECUTABLE_VM_PROVIDERS.some((candidate) => candidate === provider)
 }

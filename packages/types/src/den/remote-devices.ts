@@ -21,11 +21,11 @@ export const REMOTE_DEVICE_KINDS = ["desktop", "vm"] as const
 export type RemoteDeviceKind = (typeof REMOTE_DEVICE_KINDS)[number]
 
 /** Who runs the computer. `workbot` is Workbot's own cloud computer, whatever provider the runner uses. */
-export const REMOTE_DEVICE_PROVIDERS = ["openwork_desktop", "workbot", "freestyle", "daytona", "mac_host", "other"] as const
+export const REMOTE_DEVICE_PROVIDERS = ["openwork_desktop", "workbot", "freestyle", "daytona", "instabox", "mac_host", "other"] as const
 export type RemoteDeviceProvider = (typeof REMOTE_DEVICE_PROVIDERS)[number]
 
 /** Providers a member can register a VM for by hand. */
-export const REMOTE_DEVICE_REGISTERABLE_PROVIDERS = ["freestyle", "daytona", "mac_host", "other"] as const
+export const REMOTE_DEVICE_REGISTERABLE_PROVIDERS = ["freestyle", "daytona", "instabox", "mac_host", "other"] as const
 export type RemoteDeviceRegisterableProvider = (typeof REMOTE_DEVICE_REGISTERABLE_PROVIDERS)[number]
 
 /** How the row came to exist. */
@@ -409,5 +409,6 @@ export function remoteDeviceTypeLabel(device: { kind: RemoteDeviceKind; provider
   if (device.provider === "mac_host" || device.platform === "darwin") return "Mac sandbox"
   if (device.provider === "freestyle") return "Freestyle VM"
   if (device.provider === "daytona") return "Daytona VM"
+  if (device.provider === "instabox") return "instabox VM"
   return "Virtual computer"
 }

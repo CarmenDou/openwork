@@ -217,6 +217,7 @@ export const PROVIDER_LABELS: Record<RemoteDeviceProvider, string> = {
   workbot: "Workbot",
   freestyle: "Freestyle",
   daytona: "Daytona",
+  instabox: "instabox",
   mac_host: "Mac host",
   other: "Other",
 };

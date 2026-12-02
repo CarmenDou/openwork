@@ -34,6 +34,7 @@
     "@openwork/sandbox": "link:../packages/sandbox",
     "@openwork/sandbox-daytona": "link:../packages/sandbox-daytona",
     "@openwork/sandbox-freestyle": "link:../packages/sandbox-freestyle",
+    "@openwork/sandbox-instabox": "link:../packages/sandbox-instabox",
     "@openwork/sdk": "link:../packages/sdk",
     "@openwork/design-review": "workspace:*",
     "@openwork/test-artifacts": "workspace:*",

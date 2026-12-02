@@ -228,7 +228,8 @@ async function deviceRows({ groups, metadata }: Loaded, viewer: Viewer, now: num
     const ownGrants = includeAllGrants ? [newest, ...merged].flatMap(({ id }) => grants.get(id) ?? []) : []
     const kindLabel = kind === "workbot" ? "Cloud computer"
       : kind === "cloud" && newest.provider === "daytona" ? "Daytona computer"
-      : kind === "cloud" && newest.provider === "freestyle" ? "Freestyle computer" : remoteDeviceTypeLabel(newest)
+      : kind === "cloud" && newest.provider === "freestyle" ? "Freestyle computer"
+      : kind === "cloud" && newest.provider === "instabox" ? "instabox computer" : remoteDeviceTypeLabel(newest)
     const computer: ComputerInventoryRow = {
       id: newest.id, kind, kindLabel, label: kind === "workbot" ? WORKBOT_COMPUTER_LABEL : newest.label,
       owner: newest.owner, shared: newest.ownerMemberId === null,
